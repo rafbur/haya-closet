@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haya Closet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegant, warm, unhurried boutique — modest fashion, evenings, celebration
+   IDEA: a boutique dressing room seen through an arched majlis window
+   PICTURE: a rail of draped abayas and kaftans under an arch, lantern glow
+   COLOUR and TYPE: light sky blue, navy text, bright blue accent; Jost
+   LAYOUT: full-bleed aubergine hero, blush and white bands, catalogue grid, plans, drawer bag */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f2236);--soft:light-dark(#eaf4fd,#16304d);--ink:light-dark(#1e3a5c,#e8f2fb);--mute:light-dark(#4f6b85,#a9c3db);--plum:#1f4e79;--plum2:light-dark(#1f4e79,#cfe6fa);--gold:#3a8dd6;--gold2:light-dark(#2a73b5,#8cc4ee);--line:light-dark(#d3e5f5,#2a4a6b);--card:light-dark(#ffffff,#13293f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,system-ui,sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,46px);color:var(--plum2)}h3{font-size:24px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:62ch;margin:10px 0 0}
+.des{font-size:14px;color:var(--mute)}
+button,input,select{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--gold);background:var(--gold);color:#fff;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:inherit}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:#ffffff;color:#1f4e79;border-bottom:1px solid #d3e5f5}
+.nav .in{display:flex;align-items:center;gap:18px;min-height:64px;padding:0 max(5vw,16px);max-width:none}
+.logo{font:700 24px Jost,sans-serif;color:#1f4e79;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo svg{width:26px;height:26px}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
+.links a{color:#33597f;text-decoration:none;font-size:15px;padding:10px 0}
+.links a:hover{color:#3a8dd6}
+.bagbtn{position:relative;border:0;background:transparent;color:#1f4e79;width:44px;height:44px;border-radius:50%}
+.bagbtn svg{width:24px;height:24px}
+.bagbtn b{position:absolute;top:2px;right:0;background:var(--gold);color:#fff;font-size:12px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center}
+@media(max-width:760px){.links{display:none}.nav .in{justify-content:space-between}}
+</style>
+<nav class="nav"><div class="in">
+  <a class="logo" href="#top"><svg viewBox="0 0 24 24" fill="#3a8dd6"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M8 3l4 18M16 3l-4 18M6 3l2 6M18 3l-2 6" stroke="#ffffff" stroke-width=".8" fill="none"/></svg>Haya Closet</a>
+  <div class="links"><a href="#collections">Collections</a><a href="#catalogue">Catalogue</a><a href="#plans">Plans</a><a href="#how">How it works</a><a href="#designers">For designers</a></div>
+  <button class="bagbtn" id="bagOpen" aria-label="Open rental bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagCount">0</b></button>
+</div></nav>
+
+<style>
+.hero{background:#e6f2fc;color:#1f4e79;position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,5.2vw,62px);color:#1f4e79}
+.hero p{color:#33597f;font-size:18px;max-width:46ch;margin:18px 0 26px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .ghost{color:#1f4e79;border-color:#3a8dd6}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;color:#ecd7e3;font-size:14px}
+.facts b{display:block;font:600 26px "Cormorant Garamond",serif;color:#fff}
+.scene{width:100%;aspect-ratio:1/0.92}
+@media(max-width:820px){.hero .in{grid-template-columns:1fr}.scene{max-width:520px;margin:0 auto}}
+</style>
+<header class="hero band" id="top"><div class="in">
+  <div>
+    <h1>Rent modest designer outfits</h1>
+    <p>Abayas, kaftans and gowns for every occasion, at a fraction of the price. We deliver and pick up.</p>
+    <div class="row"><a class="btn" href="#catalogue">Browse the closet</a><a class="btn ghost" href="#plans">See subscriptions</a></div>
+  </div>
+  <svg class="scene" id="scene" viewBox="0 0 520 480" role="img" aria-label="A rail of abayas and kaftans under an arched window"></svg>
+</div></header>
+
+<style>
+.occ{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.occ button{border:0;border-radius:18px;padding:22px 18px 18px;text-align:left;background:var(--soft);color:var(--ink);display:grid;gap:4px;min-height:150px;align-content:end;position:relative;overflow:hidden}
+.occ button:hover{outline:2px solid var(--gold)}
+.occ svg{position:absolute;right:-6px;top:-4px;width:90px;height:110px;opacity:.9}
+.occ b{font:600 21px Jost,sans-serif;color:var(--plum2)}
+.occ span{color:var(--mute);font-size:14px}
+@media(max-width:820px){.occ{grid-template-columns:repeat(2,minmax(0,1fr))}.occ button{padding-top:88px}.occ svg{width:70px;height:84px;right:4px;top:4px}}
+</style>
+<section class="band" id="collections"><div class="in">
+  <h2>Shop by occasion</h2>
+  
+  <div class="occ" id="occ"></div>
+</div></section>
+
+<style>
+#catalogue{background:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 8px;align-items:end}
+.filters label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.filters select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;min-width:150px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.count{font-size:14px;color:var(--mute);margin:10px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.card .pic{background:linear-gradient(180deg,#f2f8fe,#dcedfb);aspect-ratio:4/5;display:grid;place-items:center;border:0;padding:0;width:100%}
+:root[data-theme=dark] .card .pic{background:linear-gradient(180deg,#1e3a5c,#16304d)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card .pic{background:linear-gradient(180deg,#1e3a5c,#16304d)}}
+.card .pic svg{width:72%;height:92%}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .des{font-size:13px;color:var(--mute)}
+.card h3{font-size:19px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.price{display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:6px}
+.price b{font-size:18px;color:var(--gold2);white-space:nowrap}.price s{font-size:13px;color:var(--mute);white-space:nowrap}
+.empty{padding:40px;text-align:center;color:var(--mute);grid-column:1/-1}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+<section class="band" id="catalogue"><div class="in">
+  <h2>The closet</h2>
+  <p class="lede">Choose an occasion, your size and the coverage you like.</p>
+  <div class="filters">
+    <label>Occasion<select id="fOcc"><option value="">All occasions</option></select></label>
+    <label>Size<select id="fSize"><option value="">All sizes</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label>
+  </div>
+  <div class="chips" id="fCov" aria-label="Coverage filters"></div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <p class="note">Sample catalogue for this prototype: designers and pieces are illustrative.</p>
+</div></section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.plan{border:1px solid var(--line);border-radius:20px;padding:26px 24px;display:grid;gap:10px;background:var(--card)}
+.plan.hl{background:#3a8dd6;color:#fff;border-color:#3a8dd6}
+.plan.hl h3,.plan.hl .amt{color:#fff}.plan.hl .btn{background:#fff;color:#1f4e79;border-color:#fff}.plan.hl li{color:#eaf4fd}
+.plan .badge{justify-self:start;font-size:12px;background:var(--gold);color:#fff;padding:3px 10px;border-radius:999px}
+.amt{font:700 38px Jost,sans-serif;color:var(--plum2);white-space:nowrap}.amt small{font:400 15px Jost,sans-serif;color:inherit;opacity:.75}
+.plan ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--mute)}
+.plan .btn{margin-top:8px}
+.oneoff{margin-top:18px;color:var(--mute)}
+@media(max-width:820px){.plans{grid-template-columns:1fr}}
+</style>
+<section class="band" id="plans"><div class="in">
+  <h2>Monthly plans</h2>
+  <p class="lede">Cancel any time. Delivery and cleaning included.</p>
+  <div class="plans" id="planList"></div>
+  <p class="oneoff">Just one event? Rent a single outfit for 4 days.</p>
+</div></section>
+
+<style>
+#how{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px;counter-reset:s}
+.step{background:var(--card);border-radius:18px;padding:22px;border:1px solid var(--line)}
+.step svg{width:46px;height:46px;margin-bottom:10px}
+.step h3{font-size:24px;color:var(--plum2)}
+.step p{margin:6px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="how"><div class="in">
+  <h2>How it works</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+.des2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.perks{display:grid;gap:14px;margin-top:22px}
+.perk{display:flex;gap:12px}.perk i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+form label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+form input,form select{min-height:46px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+.ok{background:var(--soft);border-radius:14px;padding:16px;color:var(--ink)}
+@media(max-width:820px){.des2{grid-template-columns:1fr}}
+</style>
+<section class="band" id="designers"><div class="in des2">
+  <div>
+    <h2>For designers and boutiques</h2>
+    <p class="lede">Earn money from your unsold pieces. You keep ownership, and we share 50% of every rental with you.</p>
+  </div>
+  <form id="desForm" novalidate>
+    <h3>Apply to join</h3>
+    <label>Brand or boutique name<input id="dName" required autocomplete="organization"></label>
+    <label>Email<input id="dMail" type="email" required autocomplete="email"></label>
+    <label>Emirate<select id="dEm"><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Other emirate</option><option>Outside the UAE</option></select></label>
+    <label>Pieces available to consign<select id="dQty"><option>10–25</option><option>26–50</option><option>51–100</option><option>More than 100</option></select></label>
+    <button class="btn" type="submit">Send application</button>
+    <div id="desOk" role="status"></div>
+  </form>
+</div></section>
+
+<style>
+footer{background:#e6f2fc;color:#33597f;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer b{color:#1f4e79;font:700 22px Jost,sans-serif}
+</style>
+<footer class="band"><div class="in">
+  <div><b>Haya Closet</b><br>Modest fashion rental · Dubai, Abu Dhabi, Sharjah</div>
+  <div>Payments: card, Apple Pay, buy now pay later<br>Help on WhatsApp, 9am–10pm daily</div>
+  <div>Concept prototype by Brayand Rafael Burgos Delgado<br>E-business model project, 2026</div>
+</div></footer>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(15,34,54,.45);z-index:40;display:none}
+.ov.on{display:block}
+.modal{position:fixed;z-index:41;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,94vw);max-height:92vh;overflow:auto;background:var(--bg);border-radius:22px;display:none;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.modal.on{display:grid}
+.modal .pic{background:var(--soft);display:grid;place-items:center;padding:20px}.modal .pic svg{width:80%;max-height:420px}
+.modal .info{padding:26px;display:grid;gap:12px;align-content:start}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:22px}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dates label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.dates input,.dates select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.sum{display:flex;justify-content:space-between;font-size:15px;color:var(--mute)}
+.sum b{color:var(--ink);font-size:20px}
+@media(max-width:700px){.modal{grid-template-columns:1fr}.modal .pic svg{max-height:240px}}
+.drawer{position:fixed;z-index:41;top:0;right:0;height:100%;width:min(420px,100vw);background:var(--bg);transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.items{flex:1;overflow:auto;padding:10px 20px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .mini{background:var(--soft);border-radius:10px;height:80px;display:grid;place-items:center}.it .mini svg{height:90%}
+.it small{color:var(--mute);display:block}
+.rm{border:0;background:none;color:var(--mute);min-height:44px;padding:0 6px;text-decoration:underline}
+.tot{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:8px}
+.tot label{display:flex;gap:10px;align-items:center;font-size:15px;min-height:32px}
+.tot input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold)}
+.tot select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.line{display:flex;justify-content:space-between}.line.big{font-size:20px;font-weight:600}
+</style>
+<div class="ov" id="ov"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"></div>
+<aside class="drawer" id="drawer" aria-label="Rental bag">
+  <header><h3>Your rental bag</h3><button class="x" style="position:static" id="bagClose" aria-label="Close bag">×</button></header>
+  <div class="items" id="items"></div>
+  <div class="tot" id="tot"></div>
+</aside>
+
+<script>
+{
+const COLORS={plum:['#5b2a55','#3d1838'],rose:['#c98f9e','#a56a7a'],sand:['#cfae86','#a8865e'],noir:['#2e2430','#16101a'],sage:['#8fa58a','#6a8065'],gold:['#d4a46e','#a97a46'],blush:['#e8c3cf','#c99aa9'],teal:['#2f6f72','#1d4c4f'],ivory:['#efe4d6','#cdbfae'],wine:['#7c2a3a','#56192a']};
+// Garment illustration: hanger + silhouette by style
+function garment(c,style,trim,id){
+  const [a,b]=COLORS[c];const g='g'+id;
+  const shapes={
+    abaya:`<path d="M70 52 L50 60 L22 150 L34 154 L56 96 L48 230 L152 230 L144 96 L166 154 L178 150 L150 60 L130 52 Q100 66 70 52Z"/>`,
+    kaftan:`<path d="M72 52 L20 80 L8 132 L62 120 L44 230 L156 230 L138 120 L192 132 L180 80 L128 52 Q100 66 72 52Z"/>`,
+    gown:`<path d="M74 52 L58 62 L40 140 L52 142 L68 98 L74 118 Q66 130 40 230 L160 230 Q134 130 126 118 L132 98 L148 142 L160 140 L142 62 L126 52 Q100 66 74 52Z"/>`,
+    jalabiya:`<path d="M72 52 L44 64 L26 132 L40 136 L58 92 L54 230 L146 230 L142 92 L160 136 L174 132 L156 64 L128 52 Q100 66 72 52Z"/>`};
+  const tr=trim?`<path d="M88 58 Q100 70 112 58 L110 120 Q100 126 90 120Z" fill="${trim}" opacity=".85"/><path d="M50 222 H150" stroke="${trim}" stroke-width="4"/>`:'';
+  return `<svg viewBox="0 0 200 240" width="200" height="240" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="${b}"/><stop offset=".45" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><path d="M100 14 a8 8 0 1 1 8 8 v8 M60 52 L100 30 L140 52" fill="none" stroke="#9a7a5a" stroke-width="3" stroke-linecap="round"/><g fill="url(#${g})">${shapes[style]}</g><path d="M100 64 V228" stroke="#000" stroke-opacity=".12"/>${tr}</svg>`;
+}
+const OCC=[['eid','Eid edit','Festive colour and embroidery','gold','kaftan'],['wedding','Wedding season','Gowns and jewelled abayas','wine','gown'],['ramadan','Ramadan nights','Soft kaftans for iftar and suhoor','sage','jalabiya'],['work','Office and events','Tailored abayas for work galas','noir','abaya']];
+const P=[
+ {id:1,n:'Layal embroidered kaftan',d:'Maison Layal',o:'eid',s:'kaftan',c:'gold',t:'#7a2a3a',r:320,rt:2100,cov:['Long sleeves','Loose fit','Hijab-friendly'],sz:['S','M','L'],pop:96},
+ {id:2,n:'Midnight crepe abaya',d:'Atelier Saba',o:'work',s:'abaya',c:'noir',t:'#b8865b',r:220,rt:1500,cov:['Long sleeves','Loose fit','Opaque'],sz:['XS','S','M','L','XL'],pop:91},
+ {id:3,n:'Wine velvet gown',d:'Studio Mirah',o:'wedding',s:'gown',c:'wine',t:'#d4a46e',r:450,rt:3200,cov:['Long sleeves','High neck','Opaque'],sz:['S','M','L'],pop:88},
+ {id:4,n:'Sage linen jalabiya',d:'Dar Lulwa',o:'ramadan',s:'jalabiya',c:'sage',t:'#efe4d6',r:180,rt:1100,cov:['Long sleeves','Loose fit','Hijab-friendly'],sz:['S','M','L','XL'],pop:84},
+ {id:5,n:'Rose organza abaya',d:'Maison Layal',o:'wedding',s:'abaya',c:'rose',t:'#efe4d6',r:280,rt:1800,cov:['Long sleeves','Loose fit','Lined'],sz:['XS','S','M'],pop:82},
+ {id:6,n:'Plum silk kaftan',d:'Atelier Saba',o:'eid',s:'kaftan',c:'plum',t:'#d4a46e',r:300,rt:2000,cov:['Long sleeves','Loose fit','Opaque'],sz:['M','L','XL'],pop:79},
+ {id:7,n:'Teal beaded gown',d:'Studio Mirah',o:'wedding',s:'gown',c:'teal',t:'#d4a46e',r:480,rt:3500,cov:['Long sleeves','High neck','Lined'],sz:['S','M'],pop:77},
+ {id:8,n:'Ivory pleated abaya',d:'Dar Lulwa',o:'work',s:'abaya',c:'ivory',t:'#4a1f45',r:200,rt:1300,cov:['Long sleeves','Loose fit','Lined'],sz:['S','M','L','XL'],pop:74}];
+const COV=['Long sleeves','Loose fit','Hijab-friendly'];
+const PLANS=[['Essentials','299','2 pieces a month',['Free delivery','Cleaning included'],0],['Signature','549','4 pieces a month + 1 swap',['All outfits, including gowns','Free alterations'],1],['Occasion Plus','899','Unlimited swaps, 3 at a time',['Everything in Signature','Express delivery'],0]];
+const STEPS=[['Browse','Filter by occasion, size, colour and coverage level.','M21 21l-5-5m2-6a8 8 0 1 1-16 0 8 8 0 0 1 16 0z'],['Book','Pick your dates and pay by card, Apple Pay or buy now pay later.','M4 6h16v14H4zM4 10h16M9 3v5m6-5v5m-6 8l2 2 4-4'],['Wear','Delivered the day before in two sizes, steamed and ready.','M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],['Return','We collect it after your event and handle the cleaning.','M4 12a8 8 0 1 0 3-6.2M4 4v5h5']];
+const $=s=>document.querySelector(s);const aed=n=>'AED '+n.toLocaleString('en-US');
+let bag=[];try{bag=JSON.parse(localStorage.getItem('hayaBag')||'[]')}catch(e){}
+const st={occ:'',size:'',price:'',sort:'pop',cov:new Set()};
+
+// hero scene
+$('#scene').innerHTML=`<defs><radialGradient id="glow" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity=".7"/><stop offset="1" stop-color="#bfe0f8" stop-opacity="0"/></radialGradient><linearGradient id="arch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6fa"/><stop offset="1" stop-color="#9fcdf3"/></linearGradient></defs>
+<path d="M40 480 V200 A220 200 0 0 1 480 200 V480Z" fill="url(#arch)"/><path d="M40 480 V200 A220 200 0 0 1 480 200 V480" fill="none" stroke="#3a8dd6" stroke-width="3"/><path d="M62 480 V204 A198 180 0 0 1 458 204 V480" fill="none" stroke="#3a8dd6" stroke-opacity=".35"/>
+<rect x="40" y="0" width="440" height="480" fill="url(#glow)"/>
+<g fill="#ffffff"><circle cx="388" cy="96" r="22"/><circle cx="398" cy="90" r="20" fill="#cfe6fa"/></g>
+<line x1="96" y1="168" x2="424" y2="168" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(50,152) scale(1.05)">${garment('gold','kaftan','#7a2a3a','h1')}</g>
+<g transform="translate(135,152) scale(1.05)">${garment('rose','abaya','#efe4d6','h2')}</g>
+<g transform="translate(218,152) scale(1.05)">${garment('teal','gown','#d4a46e','h3')}</g>
+<g transform="translate(300,152) scale(1.05)">${garment('ivory','jalabiya','#4a1f45','h4')}</g>
+<ellipse cx="260" cy="470" rx="200" ry="10" fill="#1f4e79" opacity=".15"/>
+<g transform="translate(90,40)"><line x1="0" y1="0" x2="0" y2="34" stroke="#3a8dd6" stroke-width="2"/><path d="M-14 34h28l-4 40h-20z" fill="#3a8dd6"/><path d="M-10 40h20l-3 30h-14z" fill="#fff7d6"/></g>`;
+
+// occasions
+$('#occ').innerHTML=OCC.map(o=>`<button data-o="${o[0]}">${garment(o[3],o[4],null,'o'+o[0])}<b>${o[1]}</b><span>${o[2]}</span></button>`).join('');
+$('#occ').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.occ=b.dataset.o;$('#fOcc').value=st.occ;render();location.hash='catalogue'});
+$('#fOcc').innerHTML+=OCC.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
+$('#fCov').innerHTML=COV.map(c=>`<button class="chip" aria-pressed="false" data-c="${c}">${c}</button>`).join('');
+$('#fCov').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;st.cov.has(c)?st.cov.delete(c):st.cov.add(c);b.setAttribute('aria-pressed',st.cov.has(c));render()});
+['Occ','Size'].forEach(k=>$('#f'+k).addEventListener('change',e=>{st[k.toLowerCase()]=e.target.value;render()}));
+
+function render(){
+  let L=P.filter(p=>(!st.occ||p.o===st.occ)&&(!st.size||p.sz.includes(st.size))&&(!st.price||p.r<=+st.price)&&[...st.cov].every(c=>p.cov.includes(c)));
+  L.sort((a,b)=>st.sort==='lo'?a.r-b.r:st.sort==='hi'?b.r-a.r:b.pop-a.pop);
+  $('#count').textContent=L.length+' of '+P.length+' pieces';
+  $('#grid').innerHTML=L.length?L.map(p=>`<article class="card"><button class="pic" data-id="${p.id}" aria-label="View ${p.n}">${garment(p.c,p.s,p.t,'c'+p.id)}</button><div class="body"><span class="des">${p.d}</span><h3>${p.n}</h3><div class="tags">${p.cov.map(c=>`<span class="tag">${c}</span>`).join('')}</div><div class="price"><b>${aed(p.r)} / 4 days</b><s>Retail ${aed(p.rt)}</s></div></div></article>`).join(''):`<div class="empty">No pieces match all of these filters. <button class="chip" id="clr">Clear filters</button></div>`;
+  const clr=$('#clr');if(clr)clr.onclick=()=>{st.occ=st.size=st.price='';st.cov.clear();['Occ','Size'].forEach(k=>$('#f'+k).value='');document.querySelectorAll('#fCov .chip').forEach(b=>b.setAttribute('aria-pressed','false'));render()};
+}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.pic');if(b)openP(+b.dataset.id)});
+
+// product modal
+const pad=n=>String(n).padStart(2,'0');const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+function openP(id){
+  const p=P.find(x=>x.id===id);const t=new Date();t.setDate(t.getDate()+2);
+  $('#modal').innerHTML=`<button class="x" id="mx" aria-label="Close">×</button><div class="pic">${garment(p.c,p.s,p.t,'m'+p.id)}</div><div class="info"><span class="des">${p.d} · ${OCC.find(o=>o[0]===p.o)[1]}</span><h2 id="mTitle">${p.n}</h2><div class="tags">${p.cov.map(c=>`<span class="tag">${c}</span>`).join('')}</div><p class="lede" style="margin:0">Delivered in your size and the next size up. Retail price ${aed(p.rt)}; you rent it for ${Math.round(p.r/p.rt*100)}%.</p><div><span class="des">Size</span><div class="sizes" id="mSz">${p.sz.map((s,i)=>`<button class="chip" aria-pressed="${i===0}" data-s="${s}">${s}</button>`).join('')}</div></div><div class="dates"><label>Event date<input type="date" id="mDate" value="${iso(t)}" min="${iso(new Date())}"></label><label>Rental length<select id="mLen"><option value="4">4 days</option><option value="8">8 days (+50%)</option></select></label></div><div class="sum"><span id="mWin"></span><b id="mPrice"></b></div><button class="btn" id="mAdd">Add to rental bag</button><span class="des" id="mMsg" role="status"></span></div>`;
+  const upd=()=>{const len=+$('#mLen').value;const d=new Date($('#mDate').value+'T00:00');const s=new Date(d);s.setDate(s.getDate()-1);const e=new Date(s);e.setDate(e.getDate()+len-1);const f=x=>x.toLocaleDateString('en-GB',{day:'numeric',month:'short'});$('#mWin').textContent=isNaN(d)?'Choose a date':`Delivered ${f(s)}, collected ${f(e)}`;$('#mPrice').textContent=aed(len===8?Math.round(p.r*1.5):p.r)};
+  upd();$('#mDate').onchange=upd;$('#mLen').onchange=upd;
+  $('#mSz').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#mSz').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  $('#mAdd').onclick=()=>{const len=+$('#mLen').value;bag.push({id:p.id,size:$('#mSz [aria-pressed=true]').dataset.s,date:$('#mDate').value,len,price:len===8?Math.round(p.r*1.5):p.r});save();$('#mMsg').textContent='Added to your bag.';setTimeout(()=>{close();openBag()},500)};
+  $('#mx').onclick=close;$('#modal').classList.add('on');$('#ov').classList.add('on');$('#mx').focus();
+}
+function close(){$('#modal').classList.remove('on');$('#drawer').classList.remove('on');$('#ov').classList.remove('on')}
+$('#ov').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+// bag
+let prot=true,ship='std',done=false;
+function save(){try{localStorage.setItem('hayaBag',JSON.stringify(bag))}catch(e){}$('#bagCount').textContent=bag.length;}
+function renderBag(){
+  if(done){$('#items').innerHTML=`<div class="ok" style="margin-top:20px"><b>Booking confirmed (demo)</b><br>Your pieces will be delivered the day before each event. This prototype takes no payment.</div>`;$('#tot').innerHTML=`<button class="btn" id="again">Continue browsing</button>`;$('#again').onclick=()=>{done=false;close()};return}
+  $('#items').innerHTML=bag.length?bag.map((b,i)=>{const p=P.find(x=>x.id===b.id);return `<div class="it"><div class="mini">${garment(p.c,p.s,p.t,'b'+i)}</div><div><b>${p.n}</b><small>Size ${b.size} · ${b.len} days · event ${new Date(b.date+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</small><small>${aed(b.price)}</small></div><button class="rm" data-i="${i}">Remove</button></div>`}).join(''):`<p class="des" style="margin-top:20px">Your bag is empty. Browse the closet to add a piece.</p>`;
+  const sub=bag.reduce((s,b)=>s+b.price,0),pr=prot&&bag.length?25*bag.length:0,sh=ship==='exp'&&bag.length?75:0;
+  $('#tot').innerHTML=`<label><input type="checkbox" id="prot" ${prot?'checked':''}> Damage protection (AED 25 per piece)</label><label style="display:grid;gap:4px">Delivery<select id="ship"><option value="std" ${ship==='std'?'selected':''}>Next day, free</option><option value="exp" ${ship==='exp'?'selected':''}>Express 3 hours, AED 75</option></select></label><div class="line"><span>Rentals</span><span>${aed(sub)}</span></div><div class="line"><span>Protection and delivery</span><span>${aed(pr+sh)}</span></div><div class="line big"><span>Total</span><span>${aed(sub+pr+sh)}</span></div><button class="btn" id="pay" ${bag.length?'':'disabled'}>Confirm booking</button>`;
+  $('#prot').onchange=e=>{prot=e.target.checked;renderBag()};$('#ship').onchange=e=>{ship=e.target.value;renderBag()};
+  $('#pay').onclick=()=>{bag=[];save();done=true;renderBag()};
+}
+$('#items').addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b)return;bag.splice(+b.dataset.i,1);save();renderBag()});
+function openBag(){renderBag();$('#drawer').classList.add('on');$('#ov').classList.add('on');$('#bagClose').focus()}
+$('#bagOpen').onclick=openBag;$('#bagClose').onclick=close;
+
+// plans
+$('#planList').innerHTML=PLANS.map(p=>`<div class="plan ${p[4]?'hl':''}">${p[4]?'<span class="badge">Most popular</span>':''}<h3>${p[0]}</h3><div class="amt">AED ${p[1]} <small>/ month</small></div><b>${p[2]}</b><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn ${p[4]?'':'ghost'}" data-p="${p[0]}">Choose ${p[0]}</button></div>`).join('');
+$('#planList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.textContent=b.dataset.p+' selected (demo)';b.disabled=true});
+
+// steps
+$('#steps').innerHTML=STEPS.map(s=>`<div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="#3a8dd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${s[2]}"/></svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+// designer form
+$('#desForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#dName').value.trim(),m=$('#dMail').value.trim();const ok=$('#desOk');ok.className='';
+  if(!n||!/^\S+@\S+\.\S+$/.test(m)){ok.textContent='Please add your brand name and a valid email.';return}
+  ok.className='ok';ok.textContent=`Thank you, ${n}. In the live service our merchandising team would reply within 3 working days. (Demo: nothing was sent.)`;e.target.reset()});
+
+save();render();
+}
+</script>
+</body>
+</html>
